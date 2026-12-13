@@ -1,0 +1,5 @@
+# Safety net: never commit real person data from any instance
+**/config/person.json
+**/config/birth.json
+**/node_modules/
+**/.next/

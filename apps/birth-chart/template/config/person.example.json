@@ -1,0 +1,29 @@
+{
+  "_comment": "TEMPLATE SAMPLE ONLY — copy to person.json (gitignored) for a real person, or set PERSON_CONFIG secret for private publish. Never commit real birth data.",
+  "isSample": true,
+  "instanceId": "template-sample",
+  "displayName": "Sample Chart (replace me)",
+  "eyebrow": "Private natal almanac",
+  "greeting": "Replace this sample with your person’s birth data before publishing.",
+  "appTitle": "Private Birth Chart",
+  "date": "1961-07-01",
+  "time": "19:45",
+  "timeZone": "Europe/London",
+  "latitude": 52.8299,
+  "longitude": 0.513,
+  "placeLabel": "Sample place (Sandringham, England)",
+  "houseSystem": "placidus",
+  "theme": {
+    "accent": "#d6ba78",
+    "accentHot": "#f0d7a0",
+    "sea": "#3d8f9c"
+  },
+  "sections": {
+    "chart": true,
+    "reading": true,
+    "forecast": true,
+    "health": true
+  },
+  "healthLens": true,
+  "forecastDays": 400
+}

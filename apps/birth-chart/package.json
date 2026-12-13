@@ -1,0 +1,17 @@
+{
+  "name": "birth-chart-workspace",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Birth chart template + per-person instances",
+  "scripts": {
+    "scaffold": "node scripts/scaffold-instance.mjs",
+    "verify": "npm --prefix template run verify",
+    "verify:template": "npm --prefix template run verify",
+    "build:template": "npm --prefix template run build",
+    "dev:template": "npm --prefix template run dev",
+    "verify:father-in-law": "npm --prefix instances/father-in-law run verify",
+    "build:father-in-law": "npm --prefix instances/father-in-law run build",
+    "dev:father-in-law": "npm --prefix instances/father-in-law run dev"
+  },
+  "license": "UNLICENSED"
+}
