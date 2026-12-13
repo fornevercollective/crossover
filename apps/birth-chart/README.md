@@ -1,48 +1,78 @@
-# Private Birth Chart
+# Birth chart — template + instances
 
-Personal natal chart web app (SVG wheel, reading, forecast, health/vitality notes) built to be published as a **private / team** Cursor app — not a public site.
+Reusable **private** natal chart app. The shared product lives in `template/`. Each person gets their own folder under `instances/` with a per-person config (branding, birth data, sections, theme, forecast horizon).
 
-## Enter real birth data
-
-1. Copy the example config:
-
-```bash
-cp config/birth.example.json config/birth.json
+```
+apps/birth-chart/
+  template/                 # reusable Next.js app (no real person data)
+  instances/<slug>/         # one deployable app per person
+  scripts/scaffold-instance.mjs
 ```
 
-2. Edit `config/birth.json` with:
+## Create a new person’s instance
 
-- `displayName`
-- `date` (`YYYY-MM-DD`)
-- `time` (`HH:MM` 24-hour local civil time)
-- `timeZone` (IANA, e.g. `America/Los_Angeles`)
-- `latitude` / `longitude` (decimal degrees; east/north positive)
-- `placeLabel` (human-readable place)
-- `houseSystem` (default `placidus`)
-- set `isSample` to `false`
+From `apps/birth-chart/`:
 
-`config/birth.json` is **gitignored**. Do not commit real birth data to this public repo.
+```bash
+npm run scaffold -- <slug> --name "Display Name" --sample
+# example:
+npm run scaffold -- father-in-law --name "Father-in-law" --sample
+```
 
-### For private Cursor publish
+Useful flags: `--accent "#d6ba78"`, `--greeting "..."`, `--forecast-days 400`, `--no-health`, `--force`.
 
-Set a Cursor app secret `BIRTH_CONFIG` to the same JSON (string), then bind it with `bind-app-secrets`. The server reads `process.env.BIRTH_CONFIG` first. Prefer secrets over committing.
+This copies `template/` → `instances/<slug>/`, writes a customized `config/person.example.json`, and sets a unique dev port.
+
+## Enter real birth data (private)
+
+```bash
+cd instances/<slug>
+cp config/person.example.json config/person.json
+# edit person.json — set isSample: false and real date/time/place/coords
+```
+
+`config/person.json` is **gitignored**. Never commit real birth data.
+
+For Cursor private publish, set secret `PERSON_CONFIG` to that same JSON and bind it with `bind-app-secrets` — preferred over committing.
+
+### Person config fields
+
+| Field | Purpose |
+| --- | --- |
+| `displayName`, `eyebrow`, `greeting`, `appTitle` | Branding / copy |
+| `date`, `time`, `timeZone`, `latitude`, `longitude`, `placeLabel`, `houseSystem` | Birth data |
+| `theme.accent` / `accentHot` / `sea` | Theme colors |
+| `sections.chart\|reading\|forecast\|health` | Which tabs show |
+| `healthLens` | Vitality notes on/off (also hides Health tab when false) |
+| `forecastDays` | Forecast scan window (default 400) |
+| `isSample` | Shows Sample data badge when true |
 
 ## Develop
 
 ```bash
-cd apps/birth-chart
-npm install
-npm run verify   # chart math vs known reference
-npm run dev      # http://localhost:3456
+# Template (sample only)
+cd template && npm install && npm run verify && npm run dev
+
+# A person instance
+cd instances/father-in-law && npm install && npm run verify && npm run dev
 ```
 
-## Sections
+From the workspace root (`apps/birth-chart/`):
 
-- **Chart** — wheel, planets/signs/houses, Asc/MC, aspects, element/modality balance
-- **Reading** — written interpretations for placements, houses, major aspects
-- **Forecast** — transit timeline (outers, returns, eclipse windows, stations, progressions)
-- **Health Notes** — vitality lens (6/8/12, Saturn/Mars/Neptune, sign body-area metaphors) with disclaimer; no herbal advice
+```bash
+npm run verify                 # template ephemeris checks
+npm run verify:father-in-law
+npm run build:father-in-law
+```
 
-## Publish readiness
+## Publish an instance
 
-Do **not** publish until real birth data is configured (local `birth.json` or `BIRTH_CONFIG` secret) unless explicitly asked. Publish as **private** or **team** via Cursor `publish-app` — no custom login.
+1. Put real birth data in `person.json` or `PERSON_CONFIG` (not in git).
+2. Publish the **instance folder** (e.g. `apps/birth-chart/instances/father-in-law`) with Cursor `publish-app` as **private** or **team**.
+3. Do **not** publish until real data is configured unless explicitly asked.
+
+No custom login — Cursor private/team gate is the access control.
+
+## Father-in-law instance
+
+Scaffolded at `instances/father-in-law/` with **sample placeholder** data until real birth details arrive. Not published yet.

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Real person / birth data — never commit
+config/person.json
+config/birth.json
+src/generated/

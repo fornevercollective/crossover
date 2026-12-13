@@ -1,0 +1,30 @@
+{
+  "name": "birth-chart-template",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Reusable private natal chart app template — copy via scaffold into instances/",
+  "scripts": {
+    "dev": "next dev -p 3456",
+    "build": "next build",
+    "start": "next start -p 3456",
+    "verify": "tsx scripts/verify-chart.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["astrology", "natal-chart", "private", "template"],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@zodiacs/engine": "^3.0.0",
+    "astronomy-engine": "^2.1.19",
+    "luxon": "^3.7.2",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

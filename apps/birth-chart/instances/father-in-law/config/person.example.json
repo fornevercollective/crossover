@@ -1,0 +1,29 @@
+{
+  "_comment": "SAMPLE PLACEHOLDER — copy to person.json (gitignored) with real birth details, or set PERSON_CONFIG for private publish. Never commit real birth data.",
+  "isSample": true,
+  "instanceId": "father-in-law",
+  "displayName": "Father-in-law",
+  "eyebrow": "Private natal almanac",
+  "greeting": "Built for you — sample data until your real birth time is entered.",
+  "appTitle": "Father-in-law · Birth Chart",
+  "date": "1961-07-01",
+  "time": "19:45",
+  "timeZone": "Europe/London",
+  "latitude": 52.8299,
+  "longitude": 0.513,
+  "placeLabel": "Sample place — replace with birth city",
+  "houseSystem": "placidus",
+  "theme": {
+    "accent": "#d6ba78",
+    "accentHot": "#f0d7a0",
+    "sea": "#3d8f9c"
+  },
+  "sections": {
+    "chart": true,
+    "reading": true,
+    "forecast": true,
+    "health": true
+  },
+  "healthLens": true,
+  "forecastDays": 400
+}
